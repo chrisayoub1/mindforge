@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>MindForge Brain Training | Play on Fikrago</title>
+    <meta name="title" content="MindForge Brain Training | Play on Fikrago">
+    <meta name="description" content="Play MindForge on Fikrago. A high-performance cognitive training lab designed to improve logic, memory, and focus.">
+    <meta name="keywords" content="MindForge, Fikrago, brain games, cognitive training, fik-rago.top">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="author" content="Fikrago">
+    <link rel="canonical" href="https://www.fik-rago.top/p/welcome-to-fikrago.html" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --bg: #05050a;
+            --surface: #0f0f1a;
+            --primary: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --radius: 24px;
+            --font-main: 'Inter', sans-serif;
+            --font-game: 'Orbitron', sans-serif;
+            --g-accent: #4f46e5;
+            --g-glow: rgba(79, 70, 229, 0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: var(--font-main);
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .stars-container { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--d) infinite ease-in-out; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.8; transform: scale(1.3); } }
+
+        .app-container {
+            width: 100%; max-width: 480px; height: 100%; position: relative; z-index: 1;
+            background: radial-gradient(circle at top, #111122 0%, #05050a 100%);
+            display: flex; flex-direction: column;
+        }
+
+        .screen {
+            position: absolute; inset: 0; display: none; flex-direction: column; padding: 32px 24px;
+            opacity: 0; transform: translateY(10px); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .screen.active { display: flex; opacity: 1; transform: translateY(0); }
+
+        /* BIG BOLD HEADINGS */
+        h1 { 
+            font-family: var(--font-game); 
+            font-size: 3.2rem; 
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -2px; 
+            text-align: center; 
+            margin: 40px 0 10px 0; 
+            background: linear-gradient(to bottom, #fff, #888); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px var(--g-glow));
+        }
+
+        .sub-tagline {
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--g-accent);
+            margin-bottom: 40px;
+        }
+
+        #gender-modal {
+            position: absolute; inset: 0; background: rgba(0,0,0,0.95); z-index: 500;
+            display: none; align-items: center; justify-content: center; backdrop-filter: blur(20px);
+        }
+        .modal-content {
+            background: var(--surface); width: 92%; max-width: 400px;
+            border-radius: 32px; border: 1px solid rgba(255,255,255,0.1); padding: 40px 32px;
+            text-align: center; box-shadow: 0 0 50px rgba(0,0,0,0.8);
+        }
+        .gender-options { display: flex; gap: 20px; }
+        .gender-choice {
+            flex: 1; background: rgba(255,255,255,0.03); border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 24px; padding: 30px 10px; cursor: pointer; transition: 0.3s;
+        }
+        .gender-choice:active { transform: scale(0.95); }
+
+        .branding-card-wrapper {
+            position: relative;
+            padding: 10px;
+            border-radius: 36px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        #branding-card {
+            background: #0a0a14;
+            padding: 24px;
+            border-radius: 32px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card-glow {
+            position: absolute;
+            width: 150%; height: 150%;
+            background: radial-gradient(circle at center, var(--g-glow) 0%, transparent 70%);
+            top: -25%; left: -25%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .card-header { z-index: 1; text-align: center; margin-bottom: 15px; }
+        .card-logo { font-family: var(--font-game); font-size: 1.5rem; font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 0 10px var(--g-accent); }
+        .card-subtitle { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-muted); }
+
+        .card-score-box {
+            position: relative;
+            width: 140px; height: 140px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            margin: 15px 0;
+        }
+        .score-circle {
+            position: absolute; inset: 0;
+            border-radius: 50%;
+            border: 8px solid rgba(255,255,255,0.05);
+            border-top-color: var(--g-accent);
+            transform: rotate(-45deg);
+        }
+        .score-val { font-family: var(--font-game); font-size: 4rem; font-weight: 900; line-height: 1; color: white; }
+
+        .ai-feedback-box {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed var(--g-accent);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 10px 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #fff;
+            text-align: left;
+            position: relative;
+        }
+        .ai-tag {
+            position: absolute;
+            top: -12px; right: 12px;
+            background: var(--g-accent);
+            color: white;
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 900;
+        }
+
+        /* BIG CTA BUTTONS */
+        .btn {
+            background: var(--g-accent); color: white; border: none; 
+            padding: 24px;
+            font-size: 1.2rem;
+            border-radius: var(--radius); font-weight: 900; cursor: pointer;
+            box-shadow: 0 12px 30px var(--g-glow); transition: 0.3s;
+            text-transform: uppercase; letter-spacing: 2px; font-family: var(--font-game); width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg); animation: shine 3s infinite;
+        }
+        @keyframes shine { 0% { left: -100%; } 100% { left: 100%; } }
+        
+        .btn:active { transform: scale(0.96); box-shadow: 0 4px 15px var(--g-glow); }
+        .btn-outline { background: transparent; border: 3px solid var(--g-accent); box-shadow: none; color: var(--g-accent); }
+
+        #ready-overlay { position: absolute; inset: 0; background: var(--bg); z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        #ready-count { font-family: var(--font-game); font-size: 10rem; text-shadow: 0 0 40px var(--g-glow); color: white; line-height: 1; }
+        
+        #toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: var(--success); color: white; padding: 12px 24px; border-radius: 40px; font-weight: 800; font-size: 0.8rem; opacity: 0; transition: 0.3s; z-index: 1000; pointer-events: none; }
+        #toast.active { opacity: 1; transform: translateX(-50%) translateY(-10px); }
+
+        .skill-fill { height: 100%; width: 0; transition: width 1.5s cubic-bezier(0.19, 1, 0.22, 1); background: var(--g-accent); box-shadow: 0 0 10px var(--g-glow); }
+        .skill-track { height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .skill-info { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 6px; color: #fff; }
+        .card-skill-bar { margin-bottom: 16px; }
+        .card-avatar { width: 80px; height: 80px; background: var(--surface); border-radius: 50%; border: 3px solid var(--g-accent); padding: 5px; box-shadow: 0 0 25px var(--g-glow); }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+    <div id="flash" style="position:fixed; inset:0; pointer-events:none; z-index:200; opacity:0; transition:opacity 0.1s;" class="flash"></div>
+    <div id="toast">SAVED TO GALLERY</div>
+
+    <div id="gender-modal">
+        <div class="modal-content">
+            <h2 style="font-family:var(--font-game); font-size:1.8rem; color:#fff; margin-bottom:10px; font-weight:900;">SELECT CORE</h2>
+            <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:30px; font-weight:700; text-transform:uppercase; letter-spacing:1px;">Initialize your neural avatar</p>
+            <div class="gender-options">
+                <div class="gender-choice" onclick="Game.setGender('boy')">
+                    <div id="avatar-boy-select"></div>
+                    <div style="font-size:0.8rem; font-weight:900; margin-top:15px; color: white; letter-spacing:1px;">MALE</div>
+                </div>
+                <div class="gender-choice" onclick="Game.setGender('girl')">
+                    <div id="avatar-girl-select"></div>
+                    <div style="font-size:0.8rem; font-weight:900; margin-top:15px; color: white; letter-spacing:1px;">FEMALE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <div id="ready-overlay">
+            <div id="ready-task-name" style="color:var(--g-accent); font-weight:900; letter-spacing:6px; font-size:1rem; margin-bottom:10px; text-transform:uppercase;">LOADING</div>
+            <div id="ready-task-desc" style="color:white; font-size:1.4rem; margin-bottom:50px; padding:0 30px; font-weight:900; line-height:1.2;">GET READY...</div>
+            <div id="ready-count">3</div>
+        </div>
+
+        <!-- Home -->
+        <div id="screen-home" class="screen active">
+            <h1>MINDFORGE</h1>
+            <div class="sub-tagline">Neuro-Sync Lab</div>
+            
+            <div id="home-stats" style="margin-bottom:40px; display:grid; grid-template-columns:1fr 1fr; gap:15px;"></div>
+            
+            <div style="flex:1"></div>
+            <button class="btn" onclick="Game.startChallenge()">START NEURAL SYNC</button>
+            <p style="font-size: 0.7rem; color: var(--text-muted); text-align: center; margin-top: 25px; font-weight:700; letter-spacing:1px;">
+                POWERED BY <a href="https://www.fik-rago.top" style="color:var(--g-accent); text-decoration:none;">FIKRAGO™</a>
+            </p>
+        </div>
+
+        <!-- Game -->
+        <div id="screen-game" class="screen">
+            <div class="game-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+                <div id="game-title" style="font-weight:900; font-size:1.1rem; color:var(--g-accent); letter-spacing:3px; font-family:var(--font-game); text-transform:uppercase;">MODULE</div>
+                <div id="timer" style="width:60px; height:60px; border-radius:50%; border:4px solid var(--g-accent); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1.4rem; color:white; font-family:var(--font-game); background:rgba(0,0,0,0.3);">20</div>
+            </div>
+            <div id="game-stage" style="flex:1; display:flex; flex-direction:column; justify-content:center; align-items:center;"></div>
+        </div>
+
+        <!-- Summary -->
+        <div id="screen-summary" class="screen" style="overflow-y: auto;">
+            <div class="branding-card-wrapper">
+                <div id="branding-card">
+                    <div class="card-glow"></div>
+                    <div class="card-header">
+                        <div class="card-logo">MINDFORGE™</div>
+                        <div class="card-subtitle">Performance Evaluation</div>
+                    </div>
+                    <div class="card-body" style="z-index:1; width:100%; display:flex; flex-direction:column; align-items:center;">
+                        <div class="card-score-box">
+                            <div class="score-circle"></div>
+                            <div class="score-val" id="card-total">0</div>
+                            <div style="font-size:1rem; color:var(--text-muted); font-weight:900;">SCORE</div>
+                        </div>
+
+                        <div class="ai-feedback-box">
+                            <div class="ai-tag">NEURAL ANALYST</div>
+                            <div id="ai-text" style="font-weight:700;">Analyzing brain efficiency...</div>
+                        </div>
+
+                        <div style="display:flex; align-items:center; justify-content:center; gap:25px; width:100%; margin:15px 0;">
+                            <div class="card-avatar" id="card-avatar-svg"></div>
+                            <div style="text-align:left;">
+                                <div id="card-rank" style="font-family:var(--font-game); font-size:1.8rem; color:var(--g-accent); font-weight:900; line-height:1;">RANK S</div>
+                                <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; font-weight:800; letter-spacing:1px;">SYNCHRONIZATION</div>
+                            </div>
+                        </div>
+
+                        <div class="card-skills" style="width:100%; margin-top:10px;">
+                            <div class="card-skill-bar">
+                                <div class="skill-info"><span>Logic</span><span id="val-logic">0%</span></div>
+                                <div class="skill-track"><div class="skill-fill" id="bar-logic"></div></div>
+                            </div>
+                            <div class="card-skill-bar">
+                                <div class="skill-info"><span>Memory</span><span id="val-memory">0%</span></div>
+                                <div class="skill-track"><div class="skill-fill" id="bar-memory"></div></div>
+                            </div>
+                            <div class="card-skill-bar">
+                                <div class="skill-info"><span>Focus</span><span id="val-focus">0%</span></div>
+                                <div class="skill-track"><div class="skill-fill" id="bar-focus"></div></div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <div style="background:rgba(255,255,255,0.05); padding:8px 14px; border-radius:12px; font-size:0.7rem; font-weight:900; color:var(--success); display:flex; align-items:center; gap:8px;">
+                                <span id="streak-text">1 DAY STREAK</span>
+                            </div>
+                            <div id="qrcode"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 4fr; gap:15px; margin-top:10px;">
+                <button class="social-btn" onclick="Game.exportCard()" style="height:70px; border-radius:20px; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); display:flex; align-items:center; justify-content:center; cursor:pointer;">
+                    <svg viewBox="0 0 24 24" style="width:30px; height:30px; fill:white;"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                </button>
+                <button class="btn" onclick="location.reload()" style="padding:15px; font-size:1rem;">NEW SESSION</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const Game = (() => {
+            const COLORS = { blue: '#06b6d4', purple: '#8b5cf6', red: '#f43f5e', green: '#10b981', yellow: '#f59e0b' };
+            const SITE_URL = "https://www.fik-rago.top/p/welcome-to-fikrago.html";
+            const GEMINI_API_KEY = "AIzaSyCuPxYZAO0VdKtn3TZNHx1wt4V-_6QZNAA";
+
+            const state = {
+                gender: localStorage.getItem('mf_gender'),
+                streak: parseInt(localStorage.getItem('mf_streak')) || 1,
+                lastPlay: localStorage.getItem('mf_last_play'),
+                skills: JSON.parse(localStorage.getItem('mf_skills')) || { logic: 20, memory: 20, focus: 20 },
+                current: { logic: 0, memory: 0, focus: 0 },
+                games: [],
+                idx: 0,
+                timer: null,
+                timeLeft: 20,
+                memoryPIdx: 0,
+                memorySeq: []
+            };
+
+            const MINI_GAMES = [
+                { id: 'logic', title: 'Logic Grid', desc: 'Identify patterns.', skill: 'logic' },
+                { id: 'memory', title: 'Memory Pulse', desc: 'Recall sequence.', skill: 'memory' },
+                { id: 'focus', title: 'Word Focus', desc: 'Filter noise.', skill: 'focus' }
+            ];
+
+            const AVATARS = {
+                boy: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="currentColor" fill-opacity="0.1"/><path d="M46 52c0-7.7-6.3-14-14-14s-14 6.3-14 14" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="22" r="9" stroke="currentColor" stroke-width="5"/></svg>`,
+                girl: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="currentColor" fill-opacity="0.1"/><path d="M46 52c0-7.7-6.3-14-14-14s-14 6.3-14 14" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="22" r="9" stroke="currentColor" stroke-width="5"/><path d="M22 20c0-6 20-6 20 0" stroke="currentColor" stroke-width="4"/></svg>`
+            };
+
+            const init = () => {
+                const container = document.getElementById('stars');
+                for(let i=0; i<60; i++) {
+                    const s = document.createElement('div');
+                    s.className = 'star';
+                    s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%';
+                    const sz = Math.random()*2+1; s.style.width = sz+'px'; s.style.height = sz+'px';
+                    s.style.setProperty('--d', (Math.random()*3+2)+'s');
+                    container.appendChild(s);
+                }
+
+                if(document.getElementById("qrcode")) {
+                    new QRCode(document.getElementById("qrcode"), { text: SITE_URL, width: 42, height: 42, colorDark : "#000", colorLight : "#ffffff", correctLevel : QRCode.CorrectLevel.H });
+                }
+
+                document.getElementById('avatar-boy-select').innerHTML = AVATARS.boy;
+                document.getElementById('avatar-girl-select').innerHTML = AVATARS.girl;
+                updateHomeStats();
+                if(state.gender) applyGender(state.gender);
+
+                const today = new Date().toDateString();
+                if(state.lastPlay !== today) {
+                    if(state.lastPlay === new Date(Date.now()-86400000).toDateString()) { state.streak++; }
+                    else { state.streak = 1; }
+                }
+                localStorage.setItem('mf_last_play', today);
+                localStorage.setItem('mf_streak', state.streak);
+            };
+
+            const generateAIFeedback = async (total, skills) => {
+                const aiText = document.getElementById('ai-text');
+                const prompt = `Act as a neural scientist. Analyze these MindForge game results: Overall Brain Score ${total}/100, Logic: ${skills.logic}%, Memory: ${skills.memory}%, Focus: ${skills.focus}%. Write a one-sentence snappy feedback (max 20 words) for the player. Use professional yet futuristic tone. Don't mention the percentages, just the vibe.`;
+
+                const callGemini = async (retryCount = 0) => {
+                    try {
+                        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`, {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                        });
+                        const data = await response.json();
+                        const feedback = data.candidates?.[0]?.content?.parts?.[0]?.text || "Your neural pathways are optimized for peak performance.";
+                        aiText.innerText = feedback.trim();
+                    } catch (error) {
+                        if (retryCount < 5) {
+                            const delay = Math.pow(2, retryCount) * 1000;
+                            setTimeout(() => callGemini(retryCount + 1), delay);
+                        } else {
+                            aiText.innerText = "Performance metrics verified. Neuro-efficiency within parameters.";
+                        }
+                    }
+                };
+                callGemini();
+            };
+
+            const updateHomeStats = () => {
+                const h = document.getElementById('home-stats');
+                if(!h) return;
+                h.innerHTML = '';
+                Object.entries(state.skills).forEach(([k, v]) => {
+                    h.innerHTML += `<div style="background:rgba(255,255,255,0.03); padding:15px; border-radius:16px; border:1px solid rgba(255,255,255,0.05); text-align:center;">
+                        <div style="font-size:0.7rem; color:var(--text-muted); font-weight:900; text-transform:uppercase; margin-bottom:5px;">${k}</div>
+                        <div style="font-size:1.4rem; font-weight:900; color:#fff;">${Math.round(v)}%</div>
+                    </div>`;
+                });
+            };
+
+            const setGender = (g) => { applyGender(g); document.getElementById('gender-modal').style.display = 'none'; startSequence(); };
+
+            const applyGender = (g) => {
+                state.gender = g;
+                localStorage.setItem('mf_gender', g);
+                const color = g === 'boy' ? '#06b6d4' : '#f43f5e';
+                const glow = g === 'boy' ? 'rgba(6, 182, 212, 0.4)' : 'rgba(244, 63, 94, 0.4)';
+                document.documentElement.style.setProperty('--g-accent', color);
+                document.documentElement.style.setProperty('--g-glow', glow);
+                document.getElementById('card-avatar-svg').innerHTML = AVATARS[g];
+                document.getElementById('card-avatar-svg').style.color = color;
+            };
+
+            const startChallenge = () => { if(!state.gender) document.getElementById('gender-modal').style.display = 'flex'; else startSequence(); };
+
+            const startSequence = () => {
+                state.games = [...MINI_GAMES].sort(() => Math.random()-0.5);
+                state.idx = 0;
+                state.current = { logic: 0, memory: 0, focus: 0 };
+                runModule();
+            };
+
+            const runModule = () => {
+                if(state.idx >= state.games.length) { finish(); return; }
+                const m = state.games[state.idx];
+                const overlay = document.getElementById('ready-overlay');
+                document.getElementById('ready-task-name').innerText = m.title;
+                document.getElementById('ready-task-desc').innerText = m.desc;
+                overlay.style.display = 'flex';
+                let c = 3; document.getElementById('ready-count').innerText = c;
+                const itv = setInterval(() => {
+                    c--; if(c>0) document.getElementById('ready-count').innerText = c;
+                    else { clearInterval(itv); overlay.style.display='none'; launch(m); }
+                }, 1000);
+            };
+
+            const launch = (m) => {
+                show('game');
+                document.getElementById('game-title').innerText = m.title;
+                state.timeLeft = 20;
+                startTimer();
+                const stage = document.getElementById('game-stage'); stage.innerHTML = '';
+                if(m.id === 'logic') initLogic(stage);
+                if(m.id === 'memory') initMemory(stage);
+                if(m.id === 'focus') initFocus(stage);
+            };
+
+            const startTimer = () => {
+                clearInterval(state.timer);
+                document.getElementById('timer').innerText = state.timeLeft;
+                state.timer = setInterval(() => {
+                    state.timeLeft--; document.getElementById('timer').innerText = state.timeLeft;
+                    if(state.timeLeft <= 0) { clearInterval(state.timer); state.idx++; runModule(); }
+                }, 1000);
+            };
+
+            const finish = () => {
+                show('summary');
+                const calculatedSkills = {
+                    logic: Math.min(100, state.current.logic * 8),
+                    memory: Math.min(100, state.current.memory * 8),
+                    focus: Math.min(100, state.current.focus * 8)
+                };
+                const total = Math.min(100, Math.round((calculatedSkills.logic + calculatedSkills.memory + calculatedSkills.focus)/3));
+                
+                document.getElementById('card-total').innerText = total;
+                document.getElementById('streak-text').innerText = `${state.streak} DAY STREAK`;
+                const ranks = ['S', 'A', 'B', 'C'];
+                const rIdx = total > 85 ? 0 : total > 70 ? 1 : total > 50 ? 2 : 3;
+                document.getElementById('card-rank').innerText = `RANK ${ranks[rIdx]}`;
+                
+                ['logic', 'memory', 'focus'].forEach(s => {
+                    const val = calculatedSkills[s];
+                    document.getElementById(`val-${s}`).innerText = `${val}%`;
+                    setTimeout(() => { document.getElementById(`bar-${s}`).style.width = `${val}%`; }, 300);
+                    state.skills[s] = Math.round((state.skills[s] + val) / 2);
+                });
+                
+                localStorage.setItem('mf_skills', JSON.stringify(state.skills));
+                generateAIFeedback(total, calculatedSkills);
+            };
+
+            const exportCard = () => {
+                html2canvas(document.querySelector('.branding-card-wrapper'), { backgroundColor: '#05050a', scale: 2 }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `MindForge-Score.png`;
+                    link.href = canvas.toDataURL();
+                    link.click();
+                    const t = document.getElementById('toast');
+                    t.classList.add('active'); setTimeout(() => t.classList.remove('active'), 3000);
+                });
+            };
+
+            const initLogic = (stage) => {
+                const b = 1+Math.floor(Math.random()*10), s = 2+Math.floor(Math.random()*5), seq = [b, b+s, b+s*2, b+s*3, b+s*4];
+                const hide = Math.floor(Math.random()*5), ans = seq[hide];
+                stage.innerHTML = `<div style="display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:40px;">
+                    ${seq.map((v,i)=>`<div style="width:60px; height:60px; background:rgba(255,255,255,0.05); border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-weight:900; border:2px solid ${i==hide?'var(--g-accent)':'rgba(255,255,255,0.1)'}; color:white;">${i==hide?'?':v}</div>`).join('')}
+                </div><div style="display:grid; grid-template-columns:1fr 1fr; gap:15px; width:100%;">
+                    ${[ans, ans+2, ans-2, ans+s].sort(()=>Math.random()-0.5).map(v=>`<button class="btn btn-outline" style="padding:20px; font-size:1.5rem;" onclick="window.handleLogic(${v},${ans})">${v}</button>`).join('')}
+                </div>`;
+            };
+
+            const initFocus = (stage) => {
+                const words = ['RED', 'BLUE', 'GREEN', 'YELLOW'], colors = [COLORS.red, COLORS.blue, COLORS.green, COLORS.yellow];
+                const wIdx = Math.floor(Math.random()*4), cIdx = Math.floor(Math.random()*4);
+                stage.innerHTML = `<div style="font-size:0.9rem; font-weight:900; color:var(--text-muted); margin-bottom:15px; text-transform:uppercase; letter-spacing:2px;">COLOR MATCHES WORD?</div>
+                    <div style="font-size:5rem; font-weight:900; color:${colors[cIdx]}; margin-bottom:50px; text-shadow:0 0 20px rgba(255,255,255,0.2); line-height:1;">${words[wIdx]}</div>
+                    <div style="display:flex; gap:20px; width:100%;">
+                        <button class="btn btn-outline" style="flex:1; border-color:var(--accent); color:var(--accent); font-size:1.5rem;" onclick="window.handleFocus(false, ${wIdx===cIdx})">NO</button>
+                        <button class="btn btn-outline" style="flex:1; border-color:var(--success); color:var(--success); font-size:1.5rem;" onclick="window.handleFocus(true, ${wIdx===cIdx})">YES</button>
+                    </div>`;
+            };
+
+            const initMemory = (stage) => {
+                state.memorySeq = []; state.memoryPIdx = 0;
+                for(let i=0; i<4; i++) state.memorySeq.push(Math.floor(Math.random()*4));
+                stage.innerHTML = `<div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
+                    ${[0,1,2,3].map(i=>`<div class="memory-pad" id="pad-${i}" style="width:120px; height:120px; background:rgba(255,255,255,0.05); border-radius:24px; border:3px solid rgba(255,255,255,0.1); cursor:pointer;" onclick="window.handleMemory(${i})"></div>`).join('')}
+                </div>`;
+                (async () => {
+                    document.querySelectorAll('.memory-pad').forEach(p => p.style.pointerEvents = 'none');
+                    await new Promise(r=>setTimeout(r, 600));
+                    for(let id of state.memorySeq) {
+                        const el = document.getElementById(`pad-${id}`); if(!el) return;
+                        el.style.background = 'var(--g-accent)'; 
+                        el.style.boxShadow = '0 0 30px var(--g-glow)';
+                        await new Promise(r=>setTimeout(r,450));
+                        el.style.background = 'rgba(255,255,255,0.05)'; 
+                        el.style.boxShadow = 'none';
+                        await new Promise(r=>setTimeout(r,250));
+                    }
+                    document.querySelectorAll('.memory-pad').forEach(p => p.style.pointerEvents = 'auto');
+                })();
+            };
+
+            const flash = (c) => { const f = document.getElementById('flash'); f.style.background = c?'rgba(16,185,129,0.4)':'rgba(244,63,94,0.4)'; f.style.opacity = '1'; setTimeout(()=>f.style.opacity='0',150); };
+            const show = (id) => { document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active')); document.getElementById('screen-'+id).classList.add('active'); };
+
+            window.handleLogic = (v,a) => { if(v==a) { state.current.logic += 4; flash(true); } else flash(false); initLogic(document.getElementById('game-stage')); };
+            window.handleFocus = (v,m) => { if(v==m) { state.current.focus += 3; flash(true); } else flash(false); initFocus(document.getElementById('game-stage')); };
+            window.handleMemory = (id) => {
+                if(id === state.memorySeq[state.memoryPIdx]) {
+                    const el = document.getElementById(`pad-${id}`); el.style.background = 'var(--g-accent)'; setTimeout(()=>el.style.background='rgba(255,255,255,0.05)', 200);
+                    state.memoryPIdx++; if(state.memoryPIdx === state.memorySeq.length) { state.current.memory += 5; flash(true); setTimeout(() => initMemory(document.getElementById('game-stage')), 500); }
+                } else { flash(false); setTimeout(() => initMemory(document.getElementById('game-stage')), 500); }
+            };
+
+            return { init, setGender, startChallenge, exportCard };
+        })();
+        window.onload = Game.init;
+    </script>
+</body>
+</html>
